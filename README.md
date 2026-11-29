@@ -101,7 +101,9 @@ R              : 다시 시작
 
 ### Gameplay Video
 
-🎬 [교수님이 오셨다! 시연 영상 (약 26초)](./ProfessorIsComingGame/동아리프로젝트영상.mp4)
+[![교수님이 오셨다! | Java Swing Gameplay Demo](https://img.youtube.com/vi/2ojcKkbWD6Y/hqdefault.jpg)](https://youtu.be/2ojcKkbWD6Y)
+
+▶️ **[YouTube에서 게임 시연 영상 보기](https://youtu.be/2ojcKkbWD6Y)**
 
 ### What I Learned
 
