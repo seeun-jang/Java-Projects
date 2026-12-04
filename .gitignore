@@ -1,0 +1,13 @@
+# build outputs (Visual Studio / IntelliJ)
+x64/
+[Dd]ebug/
+[Rr]elease/
+.vs/
+out/
+*.obj
+*.ilk
+*.pdb
+*.idb
+*.exe
+*.class
+desktop.ini
