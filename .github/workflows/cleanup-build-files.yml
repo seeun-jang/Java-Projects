@@ -1,0 +1,25 @@
+name: cleanup-build-files
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/cleanup-build-files.yml']
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove build outputs and update .gitignore
+        run: |
+          set -e
+          git ls-files -z | grep -zE '(^|/)(x64|[Dd]ebug|[Rr]elease|\.vs|out)/|(^|/)desktop\.ini$|\.(obj|ilk|pdb|idb|exe|tlog|class|ipch)$' | xargs -0 -r git rm -r -q --cached
+          touch .gitignore
+          for p in '# build outputs (Visual Studio / IntelliJ)' 'x64/' '[Dd]ebug/' '[Rr]elease/' '.vs/' 'out/' '*.obj' '*.ilk' '*.pdb' '*.idb' '*.exe' '*.class' 'desktop.ini'; do
+            grep -qxF -- "$p" .gitignore || printf '%s\n' "$p" >> .gitignore
+          done
+          git add .gitignore
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "빌드 결과물 정리: x64/Debug, .vs, out 등 제거하고 .gitignore 보강"
+          git push
